@@ -31,3 +31,7 @@ export const scrollSceneState: ScrollSceneState = {
 export function triggerMonolithPulse(intensity = 1) {
   scrollSceneState.pulse = Math.max(scrollSceneState.pulse, intensity);
 }
+
+export function setSceneAccent(hex: string | null) {
+  scrollSceneState.accentHex = hex;
+}

@@ -308,23 +308,37 @@ export function OpticalMonolith({ theme, reducedMotion }: OpticalMonolithProps) 
         triggerMonolithPulse(1);
       }}
     >
+      {/* Inner Glowing Energy Core */}
+      <mesh scale={0.54}>
+        <octahedronGeometry args={[1, 0]} />
+        <meshStandardMaterial
+          color={ringColor}
+          emissive={ringColor}
+          emissiveIntensity={theme === "obsidian" ? 2.1 : 1.0}
+          roughness={0.15}
+          metalness={0.5}
+        />
+      </mesh>
+
       {/* Inner Obsidian Architectural Core */}
       <mesh ref={coreRef} castShadow receiveShadow>
-        <icosahedronGeometry args={[0.98, 0]} />
+        <icosahedronGeometry args={[1.02, 0]} />
         <meshPhysicalMaterial
           color={coreColor}
-          metalness={0.86}
-          roughness={0.18}
+          metalness={0.88}
+          roughness={0.15}
           clearcoat={1}
-          clearcoatRoughness={0.08}
-          reflectivity={0.95}
+          clearcoatRoughness={0.06}
+          reflectivity={1}
+          transparent
+          opacity={0.92}
           flatShading
         />
       </mesh>
 
       {/* Outer Optical Fresnel GLSL Shell */}
       <mesh ref={shellRef}>
-        <icosahedronGeometry args={[1.38, 3]} />
+        <icosahedronGeometry args={[1.44, 3]} />
         <shaderMaterial
           ref={shaderMatRef}
           transparent
@@ -337,39 +351,39 @@ export function OpticalMonolith({ theme, reducedMotion }: OpticalMonolithProps) 
       </mesh>
 
       {/* Precision Wireframe Edge Cage */}
-      <mesh scale={1.41}>
+      <mesh scale={1.48}>
         <icosahedronGeometry args={[1, 1]} />
         <meshBasicMaterial
           color={ringColor}
           wireframe
           transparent
-          opacity={theme === "obsidian" ? 0.16 : 0.14}
+          opacity={theme === "obsidian" ? 0.24 : 0.18}
         />
       </mesh>
 
       {/* Primary Orbital Gyroscope Ring */}
       <mesh ref={ringARef} rotation={[Math.PI * 0.38, 0.2, 0]}>
-        <torusGeometry args={[1.88, 0.012, 12, 96]} />
+        <torusGeometry args={[1.94, 0.016, 12, 96]} />
         <meshStandardMaterial
           color={ringColor}
           emissive={ringColor}
-          emissiveIntensity={theme === "obsidian" ? 1.15 : 0.55}
-          roughness={0.2}
+          emissiveIntensity={theme === "obsidian" ? 1.55 : 0.75}
+          roughness={0.18}
           metalness={0.9}
         />
       </mesh>
 
       {/* Secondary Amber Telemetry Ring */}
       <mesh ref={ringBRef} rotation={[-Math.PI * 0.25, 0.4, 0.3]}>
-        <torusGeometry args={[2.16, 0.008, 12, 96]} />
+        <torusGeometry args={[2.22, 0.011, 12, 96]} />
         <meshStandardMaterial
           color={amberColor}
           emissive={amberColor}
-          emissiveIntensity={theme === "obsidian" ? 0.85 : 0.4}
-          roughness={0.25}
+          emissiveIntensity={theme === "obsidian" ? 1.2 : 0.55}
+          roughness={0.22}
           metalness={0.85}
           transparent
-          opacity={0.72}
+          opacity={0.82}
         />
       </mesh>
 

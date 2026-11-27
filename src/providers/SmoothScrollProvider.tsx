@@ -75,29 +75,37 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
 
-    const sectionIds = [
-      "hero",
-      "about",
-      "work",
-      "skills",
-      "journey",
-      "certificates",
-      "contact",
+    const sectionConfigs: {
+      id: string;
+      blur: "sharp" | "soft" | "deep";
+    }[] = [
+      { id: "hero", blur: "sharp" },
+      { id: "about", blur: "soft" },
+      { id: "work", blur: "deep" },
+      { id: "skills", blur: "deep" },
+      { id: "journey", blur: "soft" },
+      { id: "certificates", blur: "deep" },
+      { id: "contact", blur: "sharp" },
     ];
-    const triggers = sectionIds
-      .map((id, idx) => {
-        const el = document.getElementById(id);
+
+    const applyChapter = (idx: number) => {
+      scrollSceneState.activeChapter = idx;
+      const blurMode = sectionConfigs[idx]?.blur ?? "sharp";
+      document.documentElement.dataset.sceneBlur = blurMode;
+    };
+
+    applyChapter(0);
+
+    const triggers = sectionConfigs
+      .map((cfg, idx) => {
+        const el = document.getElementById(cfg.id);
         if (!el) return null;
         return ScrollTrigger.create({
           trigger: el,
           start: "top 55%",
           end: "bottom 45%",
-          onEnter: () => {
-            scrollSceneState.activeChapter = idx;
-          },
-          onEnterBack: () => {
-            scrollSceneState.activeChapter = idx;
-          },
+          onEnter: () => applyChapter(idx),
+          onEnterBack: () => applyChapter(idx),
         });
       })
       .filter(Boolean);

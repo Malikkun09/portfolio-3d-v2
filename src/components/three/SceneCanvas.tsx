@@ -84,7 +84,7 @@ export default function SceneCanvas() {
     <WebGLErrorBoundary fallback={<StaticCssFallback theme={theme} />}>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+        className="webgl-scene-stage pointer-events-none fixed inset-0 -z-10 h-full w-full"
       >
         <Canvas
           shadows="percentage"

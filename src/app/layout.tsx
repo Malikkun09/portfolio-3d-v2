@@ -1,25 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Bricolage_Grotesque,
+  Instrument_Serif,
   JetBrains_Mono,
-  Plus_Jakarta_Sans,
+  Manrope,
+  Syne,
 } from "next/font/google";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
   display: "swap",
 });
 
@@ -34,8 +43,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0C1017" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F6FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#090D14" },
+    { media: "(prefers-color-scheme: light)", color: "#F3F6FB" },
   ],
 };
 
@@ -64,7 +73,9 @@ export const metadata: Metadata = {
       "Secure full-stack systems, AI products, and tactile 3D web experiences crafted in Cimahi, Indonesia.",
     url: "https://malikfajar.me",
     siteName: "Malik Fajar Portfolio",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Malik Fajar Portfolio" }],
+    images: [
+      { url: "/og.png", width: 1200, height: 630, alt: "Malik Fajar Portfolio" },
+    ],
     type: "website",
   },
   twitter: {
@@ -101,7 +112,8 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="obsidian"
-      className={`${bricolage.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
+      data-scene-blur="sharp"
+      className={`${syne.variable} ${manrope.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">

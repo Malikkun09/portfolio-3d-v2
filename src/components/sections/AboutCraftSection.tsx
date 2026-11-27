@@ -94,7 +94,7 @@ export function AboutCraftSection() {
               Built from curiosity, hardened through real shipping.
             </h2>
 
-            <blockquote className="mt-6 border-l-2 border-[var(--accent-cobalt)] pl-5 text-lg font-medium leading-relaxed text-[var(--ink-primary)]">
+            <blockquote className="font-editorial mt-6 border-l-2 border-[var(--accent-cobalt)] pl-5 text-2xl italic leading-snug text-[var(--ink-primary)] sm:text-[1.75rem]">
               “{profile.quote}”
             </blockquote>
 

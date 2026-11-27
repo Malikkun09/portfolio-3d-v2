@@ -7,6 +7,7 @@ import {
   type CertificateCategory,
   type CertificateItem,
 } from "@/data/certificates";
+import { clearGrokBotReaction, setGrokBotReaction } from "@/lib/bot-state";
 import { CertificateLightbox } from "@/components/certificates/CertificateLightbox";
 
 type FilterValue = "All" | CertificateCategory;
@@ -90,8 +91,16 @@ export function CertificatesSection() {
             <button
               key={cert.id}
               type="button"
+              onMouseEnter={() =>
+                setGrokBotReaction(
+                  "happy",
+                  `Verified: ${cert.issuer} (${cert.pages.length}p)`,
+                  "#F5A524",
+                )
+              }
+              onMouseLeave={() => clearGrokBotReaction()}
               onClick={() => setActiveCert(cert)}
-              className="surface-panel group flex cursor-pointer flex-col overflow-hidden rounded-3xl text-left transition-all duration-250 hover:-translate-y-1 hover:border-[var(--accent-cobalt)]"
+              className="surface-panel tilt-card group flex cursor-pointer flex-col overflow-hidden rounded-3xl text-left transition-all duration-250 hover:-translate-y-1.5 hover:border-[var(--accent-cobalt)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.34)]"
             >
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-[var(--bg-surface-solid)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

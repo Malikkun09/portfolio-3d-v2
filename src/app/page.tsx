@@ -1,4 +1,7 @@
 import { SceneBackdrop } from "@/components/three/SceneBackdrop";
+import { InteractiveAura } from "@/components/layout/InteractiveAura";
+import { GrokPreloader } from "@/components/grok-bot/GrokPreloader";
+import { FloatingGrokCompanion } from "@/components/grok-bot/FloatingGrokCompanion";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgressRail } from "@/components/layout/ScrollProgressRail";
 import { Footer } from "@/components/layout/Footer";
@@ -13,9 +16,12 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function HomePage() {
   return (
     <>
+      <GrokPreloader />
       <SceneBackdrop />
+      <InteractiveAura />
       <Navbar />
       <ScrollProgressRail />
+      <FloatingGrokCompanion />
       <main className="relative z-10">
         <HeroSection />
         <AboutCraftSection />
